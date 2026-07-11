@@ -1,5 +1,6 @@
 // Config
-const API_URL = 'http://localhost:5000/api';
+// Use a relative API URL so the frontend works when served from the backend origin
+const API_URL = '/api';
 
 // State
 let students = [];

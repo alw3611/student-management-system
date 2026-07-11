@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
+const path = require('path');
 const { pool, testConnection } = require('./db');
 
 const app = express();
@@ -139,6 +140,16 @@ app.delete('/api/students/:id', async (req, res) => {
     console.error('Error deleting student:', error);
     res.status(500).json({ error: 'Internal Server Error', details: error.message });
   }
+});
+
+// Serve frontend static files (so the app can be opened at http://localhost:5000/)
+const frontendPath = path.join(__dirname, '..', 'frontend');
+app.use(express.static(frontendPath));
+
+// SPA fallback: for any non-API GET request, serve index.html
+app.get('*', (req, res) => {
+  if (req.path.startsWith('/api')) return res.status(404).json({ error: 'Not found' });
+  res.sendFile(path.join(frontendPath, 'index.html'));
 });
 
 // Start the server and test db connection
